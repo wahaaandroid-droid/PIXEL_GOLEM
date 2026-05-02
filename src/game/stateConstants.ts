@@ -1,0 +1,21 @@
+import { BEAM_HALF_WIDTH } from "./gameConstants";
+
+export const REST_HEAL_RATIO = 0.3;
+export const MAX_HP_BONUS_PER_RANK = 30;
+export const STAT_BONUS_PER_ATTRIBUTE_RANK = 0.2;
+export const SHOOT_COOLDOWN_REDUCTION_PER_RANK = 0.34;
+export const WIDE_SHOT_WIDTH_BONUS_PER_RANK = 2;
+export const DOUBLE_JUMP_BONUS = 1;
+export const HOVER_FALL_SPEED_MULTIPLIER_PER_RANK = 0.6;
+export const MIN_FALL_SPEED_MULTIPLIER = 0.25;
+export const BASE_BEAM_DAMAGE_MULTIPLIER = 1;
+export const BASE_SHOOT_COOLDOWN_MULTIPLIER = 1;
+export const BASE_BEAM_HALF_WIDTH = BEAM_HALF_WIDTH;
+export const BASE_JUMP_COUNT = 1;
+export const BASE_MAX_FALL_SPEED_MULTIPLIER = 1;
+export const BASE_AUTO_REPAIR_PER_SECOND = 0;
+export const EVENT_HEAL_AMOUNT = 16;
+export const EVENT_DAMAGE_AMOUNT = 10;
+export const EVENT_HEAL_CHANCE = 0.55;
+export const MIN_EVENT_HP = 1;
+export const INITIAL_WORLD_INDEX = 0;

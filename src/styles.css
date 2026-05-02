@@ -1,0 +1,269 @@
+:root {
+  color: #f1f4f0;
+  background: #111218;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, auto) 232px;
+  gap: 18px;
+  align-items: start;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 28px;
+  background:
+    linear-gradient(180deg, rgba(27, 31, 36, 0.92), rgba(17, 18, 24, 0.96)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 24px);
+}
+
+.stage-area {
+  width: 666px;
+}
+
+.screen-panel {
+  min-height: 424px;
+  padding: 12px;
+  border: 1px solid #2e343c;
+  border-radius: 8px;
+  background: #16191f;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+}
+
+.screen-panel[hidden] {
+  display: none;
+}
+
+.battle-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#simCanvas {
+  width: 640px;
+  height: 400px;
+  aspect-ratio: 16 / 10;
+  border: 1px solid #5a646d;
+  background: #080a0e;
+  cursor: crosshair;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+.map-panel,
+.choice-panel {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.map-panel h2,
+.choice-panel h2 {
+  margin: 0;
+  color: #f8d46a;
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.map-node-list {
+  display: grid;
+  gap: 14px;
+}
+
+.map-layer {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  min-height: 48px;
+}
+
+.map-node,
+.beam-button,
+.action-button,
+.card-choice,
+.upgrade-choice {
+  border: 1px solid #414852;
+  border-radius: 6px;
+  color: #e9ecef;
+  background: #262b33;
+  cursor: pointer;
+}
+
+.map-node {
+  min-width: 92px;
+  min-height: 42px;
+}
+
+.map-node[data-state="available"] {
+  border-color: #ffd36c;
+  color: #17120a;
+  background: #f1c75b;
+}
+
+.map-node[data-state="completed"] {
+  border-color: #76d99b;
+  color: #d9ffe9;
+  background: #213528;
+}
+
+.map-node:disabled {
+  cursor: default;
+  opacity: 0.48;
+}
+
+.card-choice-list,
+.upgrade-list {
+  display: grid;
+  gap: 10px;
+}
+
+.card-choice {
+  display: grid;
+  gap: 6px;
+  min-height: 74px;
+  padding: 12px;
+  text-align: left;
+}
+
+.card-choice strong {
+  color: #f8d46a;
+  font-size: 16px;
+}
+
+.card-choice span,
+.choice-panel p,
+.empty-note {
+  margin: 0;
+  color: #c8d0d8;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.upgrade-choice,
+.action-button {
+  min-height: 42px;
+  padding: 8px 12px;
+}
+
+.control-panel {
+  display: grid;
+  gap: 16px;
+  width: 232px;
+  padding: 16px;
+  border: 1px solid #343a42;
+  border-radius: 8px;
+  background: #1c2027;
+}
+
+.panel-header {
+  display: grid;
+  gap: 10px;
+}
+
+.panel-header h1 {
+  margin: 0;
+  color: #f8d46a;
+  font-size: 20px;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.fps-counter {
+  width: fit-content;
+  min-width: 74px;
+  padding: 5px 8px;
+  border: 1px solid #3d4a52;
+  border-radius: 6px;
+  color: #9ee6c2;
+  background: #101419;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+}
+
+.hud-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  align-items: center;
+  color: #b9c0c7;
+  font-size: 13px;
+}
+
+.hud-grid strong {
+  color: #f4f6f7;
+  font-weight: 700;
+}
+
+.tool-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.beam-button {
+  min-height: 38px;
+}
+
+.beam-button:hover,
+.action-button:hover,
+.card-choice:hover,
+.upgrade-choice:hover,
+.map-node[data-state="available"]:hover {
+  border-color: #7a8792;
+  background: #303741;
+  color: #e9ecef;
+}
+
+.beam-button.active {
+  border-color: #ffd36c;
+  color: #17120a;
+  background: #f1c75b;
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 16px;
+  }
+
+  .stage-area,
+  .control-panel {
+    width: min(666px, calc(100vw - 32px));
+  }
+
+  #simCanvas {
+    width: min(640px, calc(100vw - 56px));
+    height: auto;
+  }
+
+  .tool-group {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .map-layer,
+  .tool-group {
+    flex-wrap: wrap;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

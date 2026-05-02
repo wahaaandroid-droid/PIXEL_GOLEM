@@ -1,0 +1,3 @@
+export const LCG_MULTIPLIER = 1664525;
+export const LCG_INCREMENT = 1013904223;
+export const UINT32_RANGE = 4294967296;

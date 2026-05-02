@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PIXEL GOLEM - Roguelike Run</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage-area" aria-label="ゲーム画面">
+        <section id="battleScreen" class="screen-panel battle-panel" aria-label="戦闘画面">
+          <canvas id="simCanvas" width="320" height="200"></canvas>
+        </section>
+
+        <section id="mapScreen" class="screen-panel map-panel" aria-label="マップ画面">
+          <h2>MAP</h2>
+          <div id="mapNodeList" class="map-node-list"></div>
+        </section>
+
+        <section id="cardScreen" class="screen-panel choice-panel" aria-label="カード選択画面" hidden>
+          <h2 id="cardTitle">カード選択</h2>
+          <div id="cardChoiceList" class="card-choice-list"></div>
+        </section>
+
+        <section id="restScreen" class="screen-panel choice-panel" aria-label="休憩画面" hidden>
+          <h2>休憩</h2>
+          <button type="button" id="restHealButton" class="action-button">HP回復</button>
+          <div id="restUpgradeList" class="upgrade-list"></div>
+        </section>
+
+        <section id="eventScreen" class="screen-panel choice-panel" aria-label="イベント画面" hidden>
+          <h2>イベント</h2>
+          <p id="eventDescription"></p>
+          <button type="button" id="eventContinueButton" class="action-button">進む</button>
+        </section>
+
+        <section id="runEndScreen" class="screen-panel choice-panel" aria-label="ラン終了画面" hidden>
+          <h2 id="runEndTitle">ラン終了</h2>
+          <p id="runEndDescription"></p>
+          <button type="button" id="runRestartButton" class="action-button">再起動</button>
+        </section>
+      </section>
+
+      <aside class="control-panel" aria-label="HUD">
+        <div class="panel-header">
+          <h1>PIXEL GOLEM</h1>
+          <div id="fpsCounter" class="fps-counter">FPS 0</div>
+        </div>
+
+        <div class="hud-grid">
+          <span>HP</span>
+          <strong><span id="hpValue">100</span>/<span id="maxHpValue">100</span></strong>
+          <span>属性</span>
+          <strong id="beamValue">炎</strong>
+          <span>敵</span>
+          <strong id="enemyValue">0</strong>
+          <span>W</span>
+          <strong id="worldValue">1</strong>
+          <span>ノード</span>
+          <strong id="nodeValue">-</strong>
+          <span>パーツ</span>
+          <strong id="partValue">0</strong>
+        </div>
+
+        <div class="tool-group" aria-label="属性選択">
+          <button type="button" class="beam-button active" data-beam="FIRE">1 炎</button>
+          <button type="button" class="beam-button" data-beam="ICE">2 氷</button>
+          <button type="button" class="beam-button" data-beam="ELECTRIC">3 電</button>
+          <button type="button" class="beam-button" data-beam="ACID">4 酸</button>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
